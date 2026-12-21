@@ -1,0 +1,27 @@
+name: Preverjanje spletne strani
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preverjanje:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prenos repozitorija
+        uses: actions/checkout@v4
+
+      - name: Preverjanje HTML datoteke
+        run: test -f index.html
+
+      - name: Preverjanje CSS datoteke
+        run: test -f css/style.css
+
+      - name: Uspesno preverjanje
+        run: echo "Spletna stran vsebuje vse potrebne datoteke."
